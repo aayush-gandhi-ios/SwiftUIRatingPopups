@@ -33,6 +33,12 @@ public struct RatingPopupConfiguration: Sendable {
     public var rewardBadgeTitle: String
     public var founderEmail: String
 
+    // Streak & ROI Boosters
+    public var streakDaysCount: Int
+    public var hoursSavedCount: Double
+    public var tasksCrushedCount: Int
+    public var roadmapFeatures: [String]
+
     // MARK: - Tags & Custom Options
     public var availableTags: [String]
     public var aspectCategories: [String]
@@ -68,6 +74,15 @@ public struct RatingPopupConfiguration: Sendable {
         communityTargetCount: Int = 5000,
         rewardBadgeTitle: String = "VIP Gold Supporter Badge",
         founderEmail: String = "feedback@yourapp.com",
+        streakDaysCount: Int = 7,
+        hoursSavedCount: Double = 4.5,
+        tasksCrushedCount: Int = 48,
+        roadmapFeatures: [String] = [
+            "🤖 AI Smart Auto-Sort",
+            "🎨 Custom App Icons & Themes",
+            "⌚️ Apple Watch Widget",
+            "⚡️ Offline Fast Sync"
+        ],
         availableTags: [String] = [
             "⚡️ Super Fast",
             "🎨 Sleek Design",
@@ -111,6 +126,10 @@ public struct RatingPopupConfiguration: Sendable {
         self.communityTargetCount = communityTargetCount
         self.rewardBadgeTitle = rewardBadgeTitle
         self.founderEmail = founderEmail
+        self.streakDaysCount = streakDaysCount
+        self.hoursSavedCount = hoursSavedCount
+        self.tasksCrushedCount = tasksCrushedCount
+        self.roadmapFeatures = roadmapFeatures
         self.availableTags = availableTags
         self.aspectCategories = aspectCategories
         self.milestoneTitle = milestoneTitle

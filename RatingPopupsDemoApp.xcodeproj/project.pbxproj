@@ -39,6 +39,14 @@
 		A1000030 /* PerkUnlockRewardPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000030 /* PerkUnlockRewardPopup.swift */; };
 		A1000031 /* SmartNegativeInterceptorPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000031 /* SmartNegativeInterceptorPopup.swift */; };
 		A1000032 /* SuperfanVIPPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000032 /* SuperfanVIPPopup.swift */; };
+		A1000033 /* StreakFlamePopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000033 /* StreakFlamePopup.swift */; };
+		A1000034 /* TimeSavedROIPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000034 /* TimeSavedROIPopup.swift */; };
+		A1000035 /* HallOfFamePopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000035 /* HallOfFamePopup.swift */; };
+		A1000036 /* MysteryChestPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000036 /* MysteryChestPopup.swift */; };
+		A1000037 /* DavidVsGoliathPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000037 /* DavidVsGoliathPopup.swift */; };
+		A1000038 /* SocialProofWallPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000038 /* SocialProofWallPopup.swift */; };
+		A1000039 /* RoadmapVotePopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000039 /* RoadmapVotePopup.swift */; };
+		A1000040 /* CoffeeTipPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000040 /* CoffeeTipPopup.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -74,6 +82,14 @@
 		B1000030 /* PerkUnlockRewardPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerkUnlockRewardPopup.swift; sourceTree = "<group>"; };
 		B1000031 /* SmartNegativeInterceptorPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartNegativeInterceptorPopup.swift; sourceTree = "<group>"; };
 		B1000032 /* SuperfanVIPPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuperfanVIPPopup.swift; sourceTree = "<group>"; };
+		B1000033 /* StreakFlamePopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakFlamePopup.swift; sourceTree = "<group>"; };
+		B1000034 /* TimeSavedROIPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeSavedROIPopup.swift; sourceTree = "<group>"; };
+		B1000035 /* HallOfFamePopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HallOfFamePopup.swift; sourceTree = "<group>"; };
+		B1000036 /* MysteryChestPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MysteryChestPopup.swift; sourceTree = "<group>"; };
+		B1000037 /* DavidVsGoliathPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DavidVsGoliathPopup.swift; sourceTree = "<group>"; };
+		B1000038 /* SocialProofWallPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialProofWallPopup.swift; sourceTree = "<group>"; };
+		B1000039 /* RoadmapVotePopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoadmapVotePopup.swift; sourceTree = "<group>"; };
+		B1000040 /* CoffeeTipPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoffeeTipPopup.swift; sourceTree = "<group>"; };
 		B1000099 /* RatingPopupsDemoApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RatingPopupsDemoApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -105,26 +121,18 @@
 			path = RatingPopupsDemoApp;
 			sourceTree = "<group>";
 		};
-		E1000003 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				B1000099 /* RatingPopupsDemoApp.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
 		E1000004 /* SwiftUIRatingPopups */ = {
 			isa = PBXGroup;
 			children = (
-				E1000005 /* Sources/SwiftUIRatingPopups/Demo */,
-				E1000006 /* Sources/SwiftUIRatingPopups/Models */,
-				E1000007 /* Sources/SwiftUIRatingPopups/Utilities */,
-				E1000008 /* Sources/SwiftUIRatingPopups/Views/Popups */,
+				E1000005 /* Demo */,
+				E1000006 /* Models */,
+				E1000007 /* Utilities */,
+				E1000008 /* Popups */,
 			);
 			name = SwiftUIRatingPopups;
 			sourceTree = "<group>";
 		};
-		E1000005 /* Sources/SwiftUIRatingPopups/Demo */ = {
+		E1000005 /* Demo */ = {
 			isa = PBXGroup;
 			children = (
 				B1000002 /* RatingPopupsDemoView.swift */,
@@ -132,7 +140,7 @@
 			path = Sources/SwiftUIRatingPopups/Demo;
 			sourceTree = "<group>";
 		};
-		E1000006 /* Sources/SwiftUIRatingPopups/Models */ = {
+		E1000006 /* Models */ = {
 			isa = PBXGroup;
 			children = (
 				B1000003 /* RatingPopupStyle.swift */,
@@ -142,7 +150,7 @@
 			path = Sources/SwiftUIRatingPopups/Models;
 			sourceTree = "<group>";
 		};
-		E1000007 /* Sources/SwiftUIRatingPopups/Utilities */ = {
+		E1000007 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
 				B1000006 /* HapticsManager.swift */,
@@ -154,7 +162,7 @@
 			path = Sources/SwiftUIRatingPopups/Utilities;
 			sourceTree = "<group>";
 		};
-		E1000008 /* Sources/SwiftUIRatingPopups/Views/Popups */ = {
+		E1000008 /* Popups */ = {
 			isa = PBXGroup;
 			children = (
 				B1000011 /* ClassicStarsPopup.swift */,
@@ -179,8 +187,24 @@
 				B1000030 /* PerkUnlockRewardPopup.swift */,
 				B1000031 /* SmartNegativeInterceptorPopup.swift */,
 				B1000032 /* SuperfanVIPPopup.swift */,
+				B1000033 /* StreakFlamePopup.swift */,
+				B1000034 /* TimeSavedROIPopup.swift */,
+				B1000035 /* HallOfFamePopup.swift */,
+				B1000036 /* MysteryChestPopup.swift */,
+				B1000037 /* DavidVsGoliathPopup.swift */,
+				B1000038 /* SocialProofWallPopup.swift */,
+				B1000039 /* RoadmapVotePopup.swift */,
+				B1000040 /* CoffeeTipPopup.swift */,
 			);
 			path = Sources/SwiftUIRatingPopups/Views/Popups;
+			sourceTree = "<group>";
+		};
+		E1000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B1000099 /* RatingPopupsDemoApp.app */,
+			);
+			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -283,6 +307,14 @@
 				A1000030 /* PerkUnlockRewardPopup.swift in Sources */,
 				A1000031 /* SmartNegativeInterceptorPopup.swift in Sources */,
 				A1000032 /* SuperfanVIPPopup.swift in Sources */,
+				A1000033 /* StreakFlamePopup.swift in Sources */,
+				A1000034 /* TimeSavedROIPopup.swift in Sources */,
+				A1000035 /* HallOfFamePopup.swift in Sources */,
+				A1000036 /* MysteryChestPopup.swift in Sources */,
+				A1000037 /* DavidVsGoliathPopup.swift in Sources */,
+				A1000038 /* SocialProofWallPopup.swift in Sources */,
+				A1000039 /* RoadmapVotePopup.swift in Sources */,
+				A1000040 /* CoffeeTipPopup.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -358,7 +390,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = 2T39KLSJ2M;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -384,7 +415,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = 2T39KLSJ2M;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

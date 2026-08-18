@@ -25,19 +25,11 @@ public struct RatingPopupContainer: View {
     public var body: some View {
         Group {
             switch style {
+            // MARK: - ⭐️ Classic & Stars
             case .classicStars:
                 ClassicStarsPopup(config: config) { rating in
                     onRate?(rating)
                     onReviewSubmitted?(RatingFeedbackResult(style: .classicStars, rating: rating))
-                    onDismiss()
-                } onDismiss: {
-                    onDismiss()
-                }
-
-            case .emojiReaction:
-                EmojiReactionPopup(config: config) { rating, review in
-                    onRate?(rating)
-                    onReviewSubmitted?(RatingFeedbackResult(style: .emojiReaction, rating: rating, reviewText: review))
                     onDismiss()
                 } onDismiss: {
                     onDismiss()
@@ -52,20 +44,49 @@ public struct RatingPopupContainer: View {
                     onDismiss()
                 }
 
-            case .smartAppStoreReview:
-                SmartAppStorePopup(config: config) { rating in
+            case .minimalBottomSheet:
+                MinimalBottomSheetPopup(config: config) { rating in
                     onRate?(rating)
-                } onReviewSubmitted: { result in
-                    onReviewSubmitted?(result)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .minimalBottomSheet, rating: rating))
                     onDismiss()
                 } onDismiss: {
                     onDismiss()
                 }
 
-            case .minimalBottomSheet:
-                MinimalBottomSheetPopup(config: config) { rating in
+            // MARK: - 😃 Sentiment & Emoji
+            case .emojiReaction:
+                EmojiReactionPopup(config: config) { rating, review in
                     onRate?(rating)
-                    onReviewSubmitted?(RatingFeedbackResult(style: .minimalBottomSheet, rating: rating))
+                    onReviewSubmitted?(RatingFeedbackResult(style: .emojiReaction, rating: rating, reviewText: review))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .thumbsQuickSentiment:
+                ThumbsQuickPopup(config: config) { rating, tags in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .thumbsQuickSentiment, rating: rating, selectedTags: tags))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .swipeableTinderCard:
+                SwipeableCardPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .swipeableTinderCard, rating: rating))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            // MARK: - 📝 Reviews & Forms
+            case .smartAppStoreReview:
+                SmartAppStorePopup(config: config) { rating in
+                    onRate?(rating)
+                } onReviewSubmitted: { result in
+                    onReviewSubmitted?(result)
                     onDismiss()
                 } onDismiss: {
                     onDismiss()
@@ -80,6 +101,16 @@ public struct RatingPopupContainer: View {
                     onDismiss()
                 }
 
+            case .bentoGridFeedback:
+                BentoGridFeedbackPopup(config: config) { result in
+                    onRate?(result.rating)
+                    onReviewSubmitted?(result)
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            // MARK: - 📊 Metrics & NPS
             case .npsScore:
                 NPSScorePopup(config: config) { rating, sentiment in
                     onRate?(rating)
@@ -89,19 +120,20 @@ public struct RatingPopupContainer: View {
                     onDismiss()
                 }
 
-            case .confettiDelight:
-                ConfettiDelightPopup(config: config) { rating in
-                    onRate?(rating)
-                    onReviewSubmitted?(RatingFeedbackResult(style: .confettiDelight, rating: rating))
+            case .aspectBreakdown:
+                AspectBreakdownPopup(config: config) { result in
+                    onRate?(result.rating)
+                    onReviewSubmitted?(result)
                     onDismiss()
                 } onDismiss: {
                     onDismiss()
                 }
 
-            case .thumbsQuickSentiment:
-                ThumbsQuickPopup(config: config) { rating, tags in
+            // MARK: - ✨ Modern & Gamified
+            case .confettiDelight:
+                ConfettiDelightPopup(config: config) { rating in
                     onRate?(rating)
-                    onReviewSubmitted?(RatingFeedbackResult(style: .thumbsQuickSentiment, rating: rating, selectedTags: tags))
+                    onReviewSubmitted?(RatingFeedbackResult(style: .confettiDelight, rating: rating))
                     onDismiss()
                 } onDismiss: {
                     onDismiss()
@@ -125,24 +157,6 @@ public struct RatingPopupContainer: View {
                     onDismiss()
                 }
 
-            case .aspectBreakdown:
-                AspectBreakdownPopup(config: config) { result in
-                    onRate?(result.rating)
-                    onReviewSubmitted?(result)
-                    onDismiss()
-                } onDismiss: {
-                    onDismiss()
-                }
-
-            case .swipeableTinderCard:
-                SwipeableCardPopup(config: config) { rating in
-                    onRate?(rating)
-                    onReviewSubmitted?(RatingFeedbackResult(style: .swipeableTinderCard, rating: rating))
-                    onDismiss()
-                } onDismiss: {
-                    onDismiss()
-                }
-
             case .milestoneCelebration:
                 MilestoneCelebrationPopup(config: config) { rating in
                     onRate?(rating)
@@ -152,16 +166,7 @@ public struct RatingPopupContainer: View {
                     onDismiss()
                 }
 
-            case .bentoGridFeedback:
-                BentoGridFeedbackPopup(config: config) { result in
-                    onRate?(result.rating)
-                    onReviewSubmitted?(result)
-                    onDismiss()
-                } onDismiss: {
-                    onDismiss()
-                }
-
-            // MARK: - 5-Star Boosters
+            // MARK: - 🔥 5-Star Boosters (15 High-Converting Styles)
             case .indieDeveloperStory:
                 IndieDeveloperStoryPopup(config: config) { rating in
                     onRate?(rating)
@@ -223,6 +228,78 @@ public struct RatingPopupContainer: View {
                 SuperfanVIPPopup(config: config) { rating in
                     onRate?(rating)
                     onReviewSubmitted?(RatingFeedbackResult(style: .superfanVIPInvite, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .streakFlameCelebration:
+                StreakFlamePopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .streakFlameCelebration, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .timeSavedROI:
+                TimeSavedROIPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .timeSavedROI, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .hallOfFameBacker:
+                HallOfFamePopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .hallOfFameBacker, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .mysteryDelightChest:
+                MysteryChestPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .mysteryDelightChest, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .davidVsGoliathIndie:
+                DavidVsGoliathPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .davidVsGoliathIndie, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .socialProofWall:
+                SocialProofWallPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .socialProofWall, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .roadmapVoteTicket:
+                RoadmapVotePopup(config: config) { rating, feature in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .roadmapVoteTicket, rating: rating, selectedTags: [feature], didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .coffeeTipHighFive:
+                CoffeeTipPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .coffeeTipHighFive, rating: rating, didRequestAppStoreRedirect: true))
                     onDismiss()
                 } onDismiss: {
                     onDismiss()
@@ -310,7 +387,7 @@ public struct RatingPopupModifier: ViewModifier {
 
 // MARK: - View Extension
 public extension View {
-    /// Present any of the custom rating/review popups with clean plug-and-play syntax.
+    /// Present any of the 30 custom rating/review popups with clean plug-and-play syntax.
     func ratingPopup(
         isPresented: Binding<Bool>,
         style: RatingPopupStyle = .classicStars,
