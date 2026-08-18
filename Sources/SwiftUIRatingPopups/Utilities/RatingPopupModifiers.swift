@@ -1,0 +1,266 @@
+import SwiftUI
+
+/// Unified Container View that switches among all 15 rating popup styles.
+public struct RatingPopupContainer: View {
+    public var style: RatingPopupStyle
+    public var config: RatingPopupConfiguration
+    public var onRate: ((Double) -> Void)?
+    public var onReviewSubmitted: ((RatingFeedbackResult) -> Void)?
+    public var onDismiss: () -> Void
+
+    public init(
+        style: RatingPopupStyle,
+        config: RatingPopupConfiguration = .default,
+        onRate: ((Double) -> Void)? = nil,
+        onReviewSubmitted: ((RatingFeedbackResult) -> Void)? = nil,
+        onDismiss: @escaping () -> Void
+    ) {
+        self.style = style
+        self.config = config
+        self.onRate = onRate
+        self.onReviewSubmitted = onReviewSubmitted
+        self.onDismiss = onDismiss
+    }
+
+    public var body: some View {
+        Group {
+            switch style {
+            case .classicStars:
+                ClassicStarsPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .classicStars, rating: rating))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .emojiReaction:
+                EmojiReactionPopup(config: config) { rating, review in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .emojiReaction, rating: rating, reviewText: review))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .heartPulse:
+                HeartPulsePopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .heartPulse, rating: rating))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .smartAppStoreReview:
+                SmartAppStorePopup(config: config) { rating in
+                    onRate?(rating)
+                } onReviewSubmitted: { result in
+                    onReviewSubmitted?(result)
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .minimalBottomSheet:
+                MinimalBottomSheetPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .minimalBottomSheet, rating: rating))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .detailedReview:
+                DetailedReviewPopup(config: config) { result in
+                    onRate?(result.rating)
+                    onReviewSubmitted?(result)
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .npsScore:
+                NPSScorePopup(config: config) { rating, sentiment in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .npsScore, rating: rating, reviewText: sentiment))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .confettiDelight:
+                ConfettiDelightPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .confettiDelight, rating: rating))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .thumbsQuickSentiment:
+                ThumbsQuickPopup(config: config) { rating, tags in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .thumbsQuickSentiment, rating: rating, selectedTags: tags))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .glassmorphicModern:
+                GlassmorphicPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .glassmorphicModern, rating: rating))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .compactPillToast:
+                CompactPillToastPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .compactPillToast, rating: rating))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .aspectBreakdown:
+                AspectBreakdownPopup(config: config) { result in
+                    onRate?(result.rating)
+                    onReviewSubmitted?(result)
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .swipeableTinderCard:
+                SwipeableCardPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .swipeableTinderCard, rating: rating))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .milestoneCelebration:
+                MilestoneCelebrationPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .milestoneCelebration, rating: rating))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .bentoGridFeedback:
+                BentoGridFeedbackPopup(config: config) { result in
+                    onRate?(result.rating)
+                    onReviewSubmitted?(result)
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+            }
+        }
+    }
+}
+
+// MARK: - View Modifier
+public struct RatingPopupModifier: ViewModifier {
+    @Binding public var isPresented: Bool
+    public var style: RatingPopupStyle
+    public var config: RatingPopupConfiguration
+    public var onRate: ((Double) -> Void)?
+    public var onReviewSubmitted: ((RatingFeedbackResult) -> Void)?
+    public var onDismiss: (() -> Void)?
+
+    public func body(content: Content) -> some View {
+        content
+            .overlay(
+                ZStack {
+                    if isPresented {
+                        // Dimmed Backdrop
+                        Color.black.opacity(0.4)
+                            .ignoresSafeArea()
+                            .transition(.opacity)
+                            .onTapGesture {
+                                if config.dismissOnBackgroundTap {
+                                    withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                                        isPresented = false
+                                        onDismiss?()
+                                    }
+                                }
+                            }
+
+                        // Popup Placement
+                        VStack {
+                            if style == .compactPillToast {
+                                Spacer()
+                                popupView
+                                    .padding(.bottom, 24)
+                                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                            } else if style == .minimalBottomSheet {
+                                Spacer()
+                                popupView
+                                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                            } else {
+                                Spacer()
+                                popupView
+                                    .transition(.scale(scale: 0.85).combined(with: .opacity))
+                                Spacer()
+                            }
+                        }
+                        .padding(.horizontal, style == .minimalBottomSheet ? 0 : 20)
+                        .zIndex(999)
+                    }
+                }
+                .animation(.spring(response: 0.35, dampingFraction: 0.75), value: isPresented)
+            )
+    }
+
+    private var popupView: some View {
+        RatingPopupContainer(
+            style: style,
+            config: config,
+            onRate: { rating in
+                onRate?(rating)
+            },
+            onReviewSubmitted: { result in
+                onReviewSubmitted?(result)
+                withAnimation {
+                    isPresented = false
+                }
+            },
+            onDismiss: {
+                withAnimation {
+                    isPresented = false
+                }
+                onDismiss?()
+            }
+        )
+    }
+}
+
+// MARK: - View Extension
+public extension View {
+    /// Present any of the 15 custom rating/review popups with clean plug-and-play syntax.
+    func ratingPopup(
+        isPresented: Binding<Bool>,
+        style: RatingPopupStyle = .classicStars,
+        config: RatingPopupConfiguration = .default,
+        onRate: ((Double) -> Void)? = nil,
+        onReviewSubmitted: ((RatingFeedbackResult) -> Void)? = nil,
+        onDismiss: (() -> Void)? = nil
+    ) -> some View {
+        self.modifier(
+            RatingPopupModifier(
+                isPresented: isPresented,
+                style: style,
+                config: config,
+                onRate: onRate,
+                onReviewSubmitted: onReviewSubmitted,
+                onDismiss: onDismiss
+            )
+        )
+    }
+}

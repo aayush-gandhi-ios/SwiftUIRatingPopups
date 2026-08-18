@@ -1,0 +1,22 @@
+# Xcode
+.DS_Store
+*/.DS_Store
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserdatad/
+DerivedData/
+.build/
+.swiftpm/
+
+# Fastlane / Temporary
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# Build Artifacts
+build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
