@@ -3,17 +3,64 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 60;
+	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		A1000001 /* RatingPopupsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000001 /* RatingPopupsApp.swift */; };
-		A1000002 /* SwiftUIRatingPopups in Frameworks */ = {isa = PBXBuildFile; productRef = C1000001 /* SwiftUIRatingPopups */; };
+		A1000002 /* RatingPopupsDemoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002 /* RatingPopupsDemoView.swift */; };
+		A1000003 /* RatingPopupStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000003 /* RatingPopupStyle.swift */; };
+		A1000004 /* RatingPopupConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000004 /* RatingPopupConfiguration.swift */; };
+		A1000005 /* RatingFeedbackResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000005 /* RatingFeedbackResult.swift */; };
+		A1000006 /* HapticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000006 /* HapticsManager.swift */; };
+		A1000007 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000007 /* ConfettiView.swift */; };
+		A1000008 /* ColorExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000008 /* ColorExtensions.swift */; };
+		A1000009 /* TagChipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000009 /* TagChipsView.swift */; };
+		A1000010 /* RatingPopupModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000010 /* RatingPopupModifiers.swift */; };
+		A1000011 /* ClassicStarsPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000011 /* ClassicStarsPopup.swift */; };
+		A1000012 /* EmojiReactionPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000012 /* EmojiReactionPopup.swift */; };
+		A1000013 /* HeartPulsePopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000013 /* HeartPulsePopup.swift */; };
+		A1000014 /* SmartAppStorePopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000014 /* SmartAppStorePopup.swift */; };
+		A1000015 /* MinimalBottomSheetPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000015 /* MinimalBottomSheetPopup.swift */; };
+		A1000016 /* DetailedReviewPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000016 /* DetailedReviewPopup.swift */; };
+		A1000017 /* NPSScorePopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000017 /* NPSScorePopup.swift */; };
+		A1000018 /* ConfettiDelightPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000018 /* ConfettiDelightPopup.swift */; };
+		A1000019 /* ThumbsQuickPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000019 /* ThumbsQuickPopup.swift */; };
+		A1000020 /* GlassmorphicPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000020 /* GlassmorphicPopup.swift */; };
+		A1000021 /* CompactPillToastPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000021 /* CompactPillToastPopup.swift */; };
+		A1000022 /* AspectBreakdownPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000022 /* AspectBreakdownPopup.swift */; };
+		A1000023 /* SwipeableCardPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000023 /* SwipeableCardPopup.swift */; };
+		A1000024 /* MilestoneCelebrationPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000024 /* MilestoneCelebrationPopup.swift */; };
+		A1000025 /* BentoGridFeedbackPopup.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000025 /* BentoGridFeedbackPopup.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		B1000001 /* RatingPopupsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPopupsApp.swift; sourceTree = "<group>"; };
-		B1000002 /* RatingPopupsDemoApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RatingPopupsDemoApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1000002 /* RatingPopupsDemoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPopupsDemoView.swift; sourceTree = "<group>"; };
+		B1000003 /* RatingPopupStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPopupStyle.swift; sourceTree = "<group>"; };
+		B1000004 /* RatingPopupConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPopupConfiguration.swift; sourceTree = "<group>"; };
+		B1000005 /* RatingFeedbackResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingFeedbackResult.swift; sourceTree = "<group>"; };
+		B1000006 /* HapticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsManager.swift; sourceTree = "<group>"; };
+		B1000007 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
+		B1000008 /* ColorExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtensions.swift; sourceTree = "<group>"; };
+		B1000009 /* TagChipsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagChipsView.swift; sourceTree = "<group>"; };
+		B1000010 /* RatingPopupModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPopupModifiers.swift; sourceTree = "<group>"; };
+		B1000011 /* ClassicStarsPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicStarsPopup.swift; sourceTree = "<group>"; };
+		B1000012 /* EmojiReactionPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiReactionPopup.swift; sourceTree = "<group>"; };
+		B1000013 /* HeartPulsePopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeartPulsePopup.swift; sourceTree = "<group>"; };
+		B1000014 /* SmartAppStorePopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartAppStorePopup.swift; sourceTree = "<group>"; };
+		B1000015 /* MinimalBottomSheetPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinimalBottomSheetPopup.swift; sourceTree = "<group>"; };
+		B1000016 /* DetailedReviewPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailedReviewPopup.swift; sourceTree = "<group>"; };
+		B1000017 /* NPSScorePopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NPSScorePopup.swift; sourceTree = "<group>"; };
+		B1000018 /* ConfettiDelightPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiDelightPopup.swift; sourceTree = "<group>"; };
+		B1000019 /* ThumbsQuickPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbsQuickPopup.swift; sourceTree = "<group>"; };
+		B1000020 /* GlassmorphicPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassmorphicPopup.swift; sourceTree = "<group>"; };
+		B1000021 /* CompactPillToastPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactPillToastPopup.swift; sourceTree = "<group>"; };
+		B1000022 /* AspectBreakdownPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AspectBreakdownPopup.swift; sourceTree = "<group>"; };
+		B1000023 /* SwipeableCardPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeableCardPopup.swift; sourceTree = "<group>"; };
+		B1000024 /* MilestoneCelebrationPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestoneCelebrationPopup.swift; sourceTree = "<group>"; };
+		B1000025 /* BentoGridFeedbackPopup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BentoGridFeedbackPopup.swift; sourceTree = "<group>"; };
+		B1000099 /* RatingPopupsDemoApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RatingPopupsDemoApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -21,7 +68,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1000002 /* SwiftUIRatingPopups in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -32,6 +78,7 @@
 			isa = PBXGroup;
 			children = (
 				E1000002 /* RatingPopupsDemoApp */,
+				E1000004 /* SwiftUIRatingPopups */,
 				E1000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -44,10 +91,73 @@
 			path = RatingPopupsDemoApp;
 			sourceTree = "<group>";
 		};
+		E1000004 /* SwiftUIRatingPopups */ = {
+			isa = PBXGroup;
+			children = (
+				E1000005 /* Demo */,
+				E1000006 /* Models */,
+				E1000007 /* Utilities */,
+				E1000008 /* Popups */,
+			);
+			name = SwiftUIRatingPopups;
+			sourceTree = "<group>";
+		};
+		E1000005 /* Demo */ = {
+			isa = PBXGroup;
+			children = (
+				B1000002 /* RatingPopupsDemoView.swift */,
+			);
+			path = Sources/SwiftUIRatingPopups/Demo;
+			sourceTree = "<group>";
+		};
+		E1000006 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B1000003 /* RatingPopupStyle.swift */,
+				B1000004 /* RatingPopupConfiguration.swift */,
+				B1000005 /* RatingFeedbackResult.swift */,
+			);
+			path = Sources/SwiftUIRatingPopups/Models;
+			sourceTree = "<group>";
+		};
+		E1000007 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				B1000006 /* HapticsManager.swift */,
+				B1000007 /* ConfettiView.swift */,
+				B1000008 /* ColorExtensions.swift */,
+				B1000009 /* TagChipsView.swift */,
+				B1000010 /* RatingPopupModifiers.swift */,
+			);
+			path = Sources/SwiftUIRatingPopups/Utilities;
+			sourceTree = "<group>";
+		};
+		E1000008 /* Popups */ = {
+			isa = PBXGroup;
+			children = (
+				B1000011 /* ClassicStarsPopup.swift */,
+				B1000012 /* EmojiReactionPopup.swift */,
+				B1000013 /* HeartPulsePopup.swift */,
+				B1000014 /* SmartAppStorePopup.swift */,
+				B1000015 /* MinimalBottomSheetPopup.swift */,
+				B1000016 /* DetailedReviewPopup.swift */,
+				B1000017 /* NPSScorePopup.swift */,
+				B1000018 /* ConfettiDelightPopup.swift */,
+				B1000019 /* ThumbsQuickPopup.swift */,
+				B1000020 /* GlassmorphicPopup.swift */,
+				B1000021 /* CompactPillToastPopup.swift */,
+				B1000022 /* AspectBreakdownPopup.swift */,
+				B1000023 /* SwipeableCardPopup.swift */,
+				B1000024 /* MilestoneCelebrationPopup.swift */,
+				B1000025 /* BentoGridFeedbackPopup.swift */,
+			);
+			path = Sources/SwiftUIRatingPopups/Views/Popups;
+			sourceTree = "<group>";
+		};
 		E1000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				B1000002 /* RatingPopupsDemoApp.app */,
+				B1000099 /* RatingPopupsDemoApp.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -68,11 +178,8 @@
 			dependencies = (
 			);
 			name = RatingPopupsDemoApp;
-			packageProductDependencies = (
-				C1000001 /* SwiftUIRatingPopups */,
-			);
 			productName = RatingPopupsDemoApp;
-			productReference = B1000002 /* RatingPopupsDemoApp.app */;
+			productReference = B1000099 /* RatingPopupsDemoApp.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -99,9 +206,6 @@
 				Base,
 			);
 			mainGroup = E1000001;
-			packageReferences = (
-				J1000001 /* XCLocalSwiftPackageReference "." */,
-			);
 			productRefGroup = E1000003 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -127,6 +231,30 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1000001 /* RatingPopupsApp.swift in Sources */,
+				A1000002 /* RatingPopupsDemoView.swift in Sources */,
+				A1000003 /* RatingPopupStyle.swift in Sources */,
+				A1000004 /* RatingPopupConfiguration.swift in Sources */,
+				A1000005 /* RatingFeedbackResult.swift in Sources */,
+				A1000006 /* HapticsManager.swift in Sources */,
+				A1000007 /* ConfettiView.swift in Sources */,
+				A1000008 /* ColorExtensions.swift in Sources */,
+				A1000009 /* TagChipsView.swift in Sources */,
+				A1000010 /* RatingPopupModifiers.swift in Sources */,
+				A1000011 /* ClassicStarsPopup.swift in Sources */,
+				A1000012 /* EmojiReactionPopup.swift in Sources */,
+				A1000013 /* HeartPulsePopup.swift in Sources */,
+				A1000014 /* SmartAppStorePopup.swift in Sources */,
+				A1000015 /* MinimalBottomSheetPopup.swift in Sources */,
+				A1000016 /* DetailedReviewPopup.swift in Sources */,
+				A1000017 /* NPSScorePopup.swift in Sources */,
+				A1000018 /* ConfettiDelightPopup.swift in Sources */,
+				A1000019 /* ThumbsQuickPopup.swift in Sources */,
+				A1000020 /* GlassmorphicPopup.swift in Sources */,
+				A1000021 /* CompactPillToastPopup.swift in Sources */,
+				A1000022 /* AspectBreakdownPopup.swift in Sources */,
+				A1000023 /* SwipeableCardPopup.swift in Sources */,
+				A1000024 /* MilestoneCelebrationPopup.swift in Sources */,
+				A1000025 /* BentoGridFeedbackPopup.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -202,7 +330,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = 2T39KLSJ2M;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -228,7 +355,6 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = 2T39KLSJ2M;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -270,21 +396,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCLocalSwiftPackageReference section */
-		J1000001 /* XCLocalSwiftPackageReference "." */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = .;
-		};
-/* End XCLocalSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		C1000001 /* SwiftUIRatingPopups */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = J1000001 /* XCLocalSwiftPackageReference "." */;
-			productName = SwiftUIRatingPopups;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = I1000001 /* Project object */;
 }

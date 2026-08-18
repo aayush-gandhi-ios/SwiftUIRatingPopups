@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftUIRatingPopups
 
 @main
 struct RatingPopupsApp: App {
