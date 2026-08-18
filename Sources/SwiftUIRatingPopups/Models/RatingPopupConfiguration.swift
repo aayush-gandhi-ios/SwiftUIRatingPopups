@@ -24,6 +24,15 @@ public struct RatingPopupConfiguration: Sendable {
     /// Optional Apple App ID (e.g. "1234567890") to open direct write-review deep link.
     public var appStoreId: String?
 
+    // MARK: - 5-Star Booster & Psychological Trigger Configs
+    public var developerName: String
+    public var developerRole: String
+    public var developerMessage: String
+    public var communityCurrentCount: Int
+    public var communityTargetCount: Int
+    public var rewardBadgeTitle: String
+    public var founderEmail: String
+
     // MARK: - Tags & Custom Options
     public var availableTags: [String]
     public var aspectCategories: [String]
@@ -52,6 +61,13 @@ public struct RatingPopupConfiguration: Sendable {
         isGlassmorphic: Bool = false,
         appStoreThreshold: Int = 4,
         appStoreId: String? = nil,
+        developerName: String = "Aayush",
+        developerRole: String = "Lead Developer",
+        developerMessage: String = "Hey there! I build and maintain this app with passion. If it brought you value today, a quick 5-star rating keeps future updates free and means the world to me!",
+        communityCurrentCount: Int = 4872,
+        communityTargetCount: Int = 5000,
+        rewardBadgeTitle: String = "VIP Gold Supporter Badge",
+        founderEmail: String = "feedback@yourapp.com",
         availableTags: [String] = [
             "⚡️ Super Fast",
             "🎨 Sleek Design",
@@ -88,6 +104,13 @@ public struct RatingPopupConfiguration: Sendable {
         self.isGlassmorphic = isGlassmorphic
         self.appStoreThreshold = appStoreThreshold
         self.appStoreId = appStoreId
+        self.developerName = developerName
+        self.developerRole = developerRole
+        self.developerMessage = developerMessage
+        self.communityCurrentCount = communityCurrentCount
+        self.communityTargetCount = communityTargetCount
+        self.rewardBadgeTitle = rewardBadgeTitle
+        self.founderEmail = founderEmail
         self.availableTags = availableTags
         self.aspectCategories = aspectCategories
         self.milestoneTitle = milestoneTitle

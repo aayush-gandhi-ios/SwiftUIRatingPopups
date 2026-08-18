@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Unified Container View that switches among all 15 rating popup styles.
+/// Unified Container View that switches among all rating popup styles.
 public struct RatingPopupContainer: View {
     public var style: RatingPopupStyle
     public var config: RatingPopupConfiguration
@@ -160,6 +160,73 @@ public struct RatingPopupContainer: View {
                 } onDismiss: {
                     onDismiss()
                 }
+
+            // MARK: - 5-Star Boosters
+            case .indieDeveloperStory:
+                IndieDeveloperStoryPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .indieDeveloperStory, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .magneticLoveMeter:
+                MagneticLoveMeterPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .magneticLoveMeter, rating: rating, didRequestAppStoreRedirect: rating >= 4.0))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .communityGoalMilestone:
+                CommunityGoalPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .communityGoalMilestone, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .featureComplimentDelight:
+                FeatureComplimentPopup(config: config) { rating, feature in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .featureComplimentDelight, rating: rating, selectedTags: [feature], didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .perkUnlockReward:
+                PerkUnlockRewardPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .perkUnlockReward, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .smartNegativeInterceptor:
+                SmartNegativeInterceptorPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .smartNegativeInterceptor, rating: rating, didRequestAppStoreRedirect: rating >= 5.0))
+                    onDismiss()
+                } onReviewSubmitted: { result in
+                    onReviewSubmitted?(result)
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
+
+            case .superfanVIPInvite:
+                SuperfanVIPPopup(config: config) { rating in
+                    onRate?(rating)
+                    onReviewSubmitted?(RatingFeedbackResult(style: .superfanVIPInvite, rating: rating, didRequestAppStoreRedirect: true))
+                    onDismiss()
+                } onDismiss: {
+                    onDismiss()
+                }
             }
         }
     }
@@ -243,7 +310,7 @@ public struct RatingPopupModifier: ViewModifier {
 
 // MARK: - View Extension
 public extension View {
-    /// Present any of the 15 custom rating/review popups with clean plug-and-play syntax.
+    /// Present any of the custom rating/review popups with clean plug-and-play syntax.
     func ratingPopup(
         isPresented: Binding<Bool>,
         style: RatingPopupStyle = .classicStars,

@@ -5,7 +5,7 @@
 [![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-brightgreen.svg?style=flat)](https://swift.org/package-manager/)
 [![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
-A modern, plug-and-play SwiftUI rating and review dialog library for iOS and macOS. Includes **15 production-ready, distinct popup designs** with rich spring animations, physical tactile haptics, smart two-step App Store review conversion, custom review forms, and an interactive showcase demo app.
+A modern, plug-and-play SwiftUI rating and review dialog library for iOS and macOS. Includes **22 production-ready, distinct popup designs**—including **7 high-conversion 5-Star Boosters** engineered with psychological triggers (social proof, goal gradient, cognitive priming, developer heart-to-heart, and negative review shields).
 
 ---
 
@@ -26,12 +26,15 @@ struct ContentView: View {
         }
         .ratingPopup(
             isPresented: $showRating,
-            style: .smartAppStoreReview,
+            style: .indieDeveloperStory, // Or .magneticLoveMeter, .communityGoalMilestone, etc.
             config: RatingPopupConfiguration(
                 title: "Loving the app?",
                 accentColor: .indigo,
                 appStoreThreshold: 4,
-                appStoreId: "123456789"
+                appStoreId: "123456789",
+                developerName: "Aayush",
+                communityCurrentCount: 4872,
+                communityTargetCount: 5000
             ),
             onRate: { rating in
                 print("User rated: \(rating) stars")
@@ -54,43 +57,48 @@ struct ContentView: View {
    ```text
    https://github.com/aayush-gandhi-ios/SwiftUIRatingPopups.git
    ```
-3. Select **Exact Version** or **Up to Next Major** and click **Add Package**.
+3. Select **Exact Version: 1.1.0** (or **Up to Next Major**) and click **Add Package**.
 4. Link `SwiftUIRatingPopups` to your target.
 
 ### In `Package.swift`:
 ```swift
 dependencies: [
-    .package(url: "https://github.com/aayush-gandhi-ios/SwiftUIRatingPopups.git", from: "1.0.0")
+    .package(url: "https://github.com/aayush-gandhi-ios/SwiftUIRatingPopups.git", from: "1.1.0")
 ]
 ```
 
 ---
 
-## 🎨 15 Distinct Popup Designs
+## 🔥 7 High-Converting 5-Star Boosters (New)
 
-| # | Style Enum | Name | Description & Highlights |
+| # | Style Enum | Name | Psychological Trigger & Conversion Mechanism |
 |---|---|---|---|
-| 1 | `.classicStars` | **Classic 5-Star Alert** | Apple-style modal card with spring feedback, hover/tap stars, and action buttons. |
-| 2 | `.emojiReaction` | **Emoji Mood Reaction** | 5 expressive animated mood emojis (`😡 🙁 😐 😊 🤩`) with bounce physics and adaptive feedback field. |
-| 3 | `.heartPulse` | **Heart Pulse Meter** | Rhythmic heartbeat pulse meter (1-5 hearts) with glowing pink hues. |
-| 4 | `.smartAppStoreReview` | **Smart App Store Router** | Two-step conversion: Ratings $\ge 4\star$ prompt App Store review; $\le 3\star$ route to private feedback form. |
-| 5 | `.minimalBottomSheet` | **Minimalist Bottom Sheet** | Apple half-sheet drawer with fluid continuous drag-to-rate star track. |
-| 6 | `.detailedReview` | **Detailed Review & Tags** | Star rating + multi-select tag chips + multiline `TextEditor` comment box. |
-| 7 | `.npsScore` | **NPS 0-10 Score Slider** | Net Promoter Score with Detractor (0-6), Passive (7-8), and Promoter (9-10) classifications. |
-| 8 | `.confettiDelight` | **Confetti Celebration** | Gamified celebration triggering real-time particle confetti explosions on high ratings. |
-| 9 | `.thumbsQuickSentiment` | **Thumbs Quick Sentiment** | Fast binary feedback (*Loved it* 👍 / *Needs work* 👎) + adaptive reason chips. |
-| 10 | `.glassmorphicModern` | **Glassmorphic Neon Card** | Frosted glass material with glowing stars and ambient neon gradients. |
-| 11 | `.compactPillToast` | **Compact Floating Toast** | Non-blocking floating pill banner for quick inline micro-ratings. |
-| 12 | `.aspectBreakdown` | **Aspect Breakdown Rating** | Multi-criteria scoring (UI, Speed, Support, Features) with live average score calculation. |
-| 13 | `.swipeableTinderCard` | **Swipeable Sentiment Card** | Gesture-driven card you swipe right for love or left for critique. |
-| 14 | `.milestoneCelebration` | **Milestone Achievement** | Celebrates milestones (*"10th Workout Completed! 🏆"*) with review prompt. |
-| 15 | `.bentoGridFeedback` | **Bento Grid Feedback Hub** | Modern iOS Bento box layout combining stars, mood emojis, tag pills, and note input. |
+| 16 | `.indieDeveloperStory` | **Indie Developer Note** | **Emotional Reciprocity**: Personal solo developer note with friendly avatar & heartfelt message asking for 5-star support. |
+| 17 | `.magneticLoveMeter` | **Magnetic 5-Star Love Meter** | **Physics Snap**: Slider magnetically pulls and snaps to 5.0 with haptic ticks and triggers "Send 5-Star Love to App Store". |
+| 18 | `.communityGoalMilestone` | **5,000 Milestone Goal** | **Goal Gradient Effect + Social Proof**: Shows progress bar (e.g. *4,872 / 5,000 reviews*) motivating user to be the milestone contributor. |
+| 19 | `.featureComplimentDelight` | **Feature Gratitude Priming** | **Cognitive Priming**: Asks what feature the user loved first (*Speed, Design, Privacy*), then directly asks to mention it in a 5-star review. |
+| 20 | `.perkUnlockReward` | **Celebration Perk Reward** | **Gamified Incentive**: Unlocks a celebratory VIP Gold Badge/Theme upon submitting a 5-star rating. |
+| 21 | `.smartNegativeInterceptor` | **Founder Support Shield** | **Rating Shield**: 5 stars route to App Store; $<5$ stars route directly to 1-tap Founder Live Support so no negative review reaches the App Store. |
+| 22 | `.superfanVIPInvite` | **Top 5% Superfan VIP Badge** | **Exclusivity Trigger**: Honors user as a top 5% active power-user and asks for their VIP review. |
+
+---
+
+## 🎨 Complete Catalog of 22 Popup Designs
+
+| Category | Styles Included |
+|---|---|
+| **🔥 5-Star Boosters** | `.indieDeveloperStory`, `.magneticLoveMeter`, `.communityGoalMilestone`, `.featureComplimentDelight`, `.perkUnlockReward`, `.smartNegativeInterceptor`, `.superfanVIPInvite` |
+| **⭐️ Classic & Stars** | `.classicStars`, `.heartPulse`, `.minimalBottomSheet` |
+| **😃 Sentiment & Emoji** | `.emojiReaction`, `.thumbsQuickSentiment`, `.swipeableTinderCard` |
+| **📝 Reviews & Forms** | `.smartAppStoreReview`, `.detailedReview`, `.bentoGridFeedback` |
+| **📊 Metrics & NPS** | `.npsScore`, `.aspectBreakdown` |
+| **✨ Modern & Gamified** | `.confettiDelight`, `.glassmorphicModern`, `.compactPillToast`, `.milestoneCelebration` |
 
 ---
 
 ## 🕹 Interactive Showcase & Demo App
 
-To test and preview all 15 designs with real-time customization and live callback logging:
+To test and preview all 22 designs with real-time customization and live callback logging:
 
 ```swift
 import SwiftUI
@@ -106,32 +114,22 @@ struct RatingApp: App {
 }
 ```
 
-The Demo features:
-1. **Catalog Screen**: Browse all 15 popups categorized by style with one-tap live triggers.
-2. **Playground**: Adjust titles, subtitles, color schemes, and haptic options in real time.
-3. **Code Generator**: Automatically generates copy-pasteable Swift integration code for any selected design.
-4. **Live Event Console**: Inspect rating logs, review text, and callback payloads as you interact.
-
 ---
 
 ## ⚙️ Configuration Options (`RatingPopupConfiguration`)
 
-Customize every aspect of the popups:
-
 ```swift
 var config = RatingPopupConfiguration()
-config.title = "How was your ride?"
-config.subtitle = "Your feedback makes our community better."
+config.title = "How was your experience?"
 config.accentColor = .indigo
 config.secondaryAccentColor = .purple
-config.cornerRadius = 24
 config.appStoreThreshold = 4       // Ratings >= 4 trigger App Store prompt
 config.appStoreId = "YOUR_APP_ID"  // Direct write-review App Store link
-config.enableHaptics = true        // Physical tactile feedback
-config.availableTags = ["⚡️ Fast", "🎨 Clean UI", "💡 Feature Idea", "🐛 Bug"]
-config.aspectCategories = ["Design", "Speed", "Features", "Reliability"]
-config.milestoneTitle = "Level 10 Achieved! 🎉"
-config.milestoneIcon = "trophy.fill"
+config.developerName = "Aayush"
+config.communityCurrentCount = 4872
+config.communityTargetCount = 5000
+config.rewardBadgeTitle = "VIP Gold Supporter"
+config.enableHaptics = true
 ```
 
 ---

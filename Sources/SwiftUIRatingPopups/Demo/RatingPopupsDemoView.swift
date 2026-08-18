@@ -147,7 +147,7 @@ public struct RatingPopupsDemoView: View {
     private var heroBanner: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("15 Plug & Play Designs")
+                Text("22 Plug & Play Designs 🔥")
                     .font(.system(size: 12, weight: .bold))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
@@ -508,6 +508,13 @@ public struct RatingPopupsDemoView: View {
         case .swipeableTinderCard: return "swipeableTinderCard"
         case .milestoneCelebration: return "milestoneCelebration"
         case .bentoGridFeedback: return "bentoGridFeedback"
+        case .indieDeveloperStory: return "indieDeveloperStory"
+        case .magneticLoveMeter: return "magneticLoveMeter"
+        case .communityGoalMilestone: return "communityGoalMilestone"
+        case .featureComplimentDelight: return "featureComplimentDelight"
+        case .perkUnlockReward: return "perkUnlockReward"
+        case .smartNegativeInterceptor: return "smartNegativeInterceptor"
+        case .superfanVIPInvite: return "superfanVIPInvite"
         }
     }
 

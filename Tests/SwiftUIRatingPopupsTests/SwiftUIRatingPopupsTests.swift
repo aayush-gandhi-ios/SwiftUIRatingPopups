@@ -2,8 +2,13 @@ import XCTest
 @testable import SwiftUIRatingPopups
 
 final class SwiftUIRatingPopupsTests: XCTestCase {
-    func testAll15StylesExist() {
-        XCTAssertEqual(RatingPopupStyle.allCases.count, 15)
+    func testAll22StylesExist() {
+        XCTAssertEqual(RatingPopupStyle.allCases.count, 22)
+    }
+
+    func testFiveStarBoosterCategory() {
+        let boosterStyles = RatingPopupStyle.allCases.filter { $0.category == .fiveStarBoosters }
+        XCTAssertEqual(boosterStyles.count, 7)
     }
 
     func testNPSPromoterClassification() {
@@ -33,7 +38,7 @@ final class SwiftUIRatingPopupsTests: XCTestCase {
         let config = RatingPopupConfiguration.default
         XCTAssertEqual(config.appStoreThreshold, 4)
         XCTAssertTrue(config.enableHaptics)
-        XCTAssertFalse(config.availableTags.isEmpty)
-        XCTAssertFalse(config.aspectCategories.isEmpty)
+        XCTAssertEqual(config.communityTargetCount, 5000)
+        XCTAssertFalse(config.developerName.isEmpty)
     }
 }

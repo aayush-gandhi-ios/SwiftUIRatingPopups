@@ -1,28 +1,48 @@
 import SwiftUI
 
-/// The 15 distinctive styles of Rating & Review popups provided by the library.
+/// The distinctive styles of Rating & Review popups provided by the library.
 public enum RatingPopupStyle: String, CaseIterable, Identifiable, Sendable {
+    // MARK: - Classic & Stars
     case classicStars = "Classic 5-Star Alert"
-    case emojiReaction = "Emoji Mood Reaction"
     case heartPulse = "Heart Pulse Meter"
-    case smartAppStoreReview = "Smart App Store Router"
     case minimalBottomSheet = "Minimalist Bottom Sheet"
-    case detailedReview = "Detailed Review & Tags"
-    case npsScore = "NPS 0-10 Score Slider"
-    case confettiDelight = "Confetti Delight Celebration"
+
+    // MARK: - Sentiment & Emotions
+    case emojiReaction = "Emoji Mood Reaction"
     case thumbsQuickSentiment = "Thumbs Quick Sentiment"
+    case swipeableTinderCard = "Swipeable Sentiment Card"
+
+    // MARK: - Conversion & 5-Star Boosters (High Psychology)
+    case indieDeveloperStory = "Indie Developer Note"
+    case magneticLoveMeter = "Magnetic 5-Star Love Meter"
+    case communityGoalMilestone = "5,000 Milestone Goal"
+    case featureComplimentDelight = "Feature Gratitude Priming"
+    case perkUnlockReward = "Celebration Perk Reward"
+    case smartNegativeInterceptor = "Founder Support Interceptor"
+    case superfanVIPInvite = "Top 5% Superfan VIP Badge"
+
+    // MARK: - Review & Feedback Forms
+    case smartAppStoreReview = "Smart App Store Router"
+    case detailedReview = "Detailed Review & Tags"
+    case bentoGridFeedback = "Bento Grid Feedback Hub"
+
+    // MARK: - Metrics & NPS
+    case npsScore = "NPS 0-10 Score Slider"
+    case aspectBreakdown = "Aspect Breakdown Rating"
+
+    // MARK: - Modern & Gamified
+    case confettiDelight = "Confetti Delight Celebration"
     case glassmorphicModern = "Glassmorphic Neon Card"
     case compactPillToast = "Compact Floating Toast"
-    case aspectBreakdown = "Aspect Breakdown Rating"
-    case swipeableTinderCard = "Swipeable Sentiment Card"
     case milestoneCelebration = "Milestone Achievement Modal"
-    case bentoGridFeedback = "Bento Grid Feedback Hub"
 
     public var id: String { rawValue }
 
     /// High-level category grouping for catalog organization.
     public var category: Category {
         switch self {
+        case .indieDeveloperStory, .magneticLoveMeter, .communityGoalMilestone, .featureComplimentDelight, .perkUnlockReward, .smartNegativeInterceptor, .superfanVIPInvite:
+            return .fiveStarBoosters
         case .classicStars, .heartPulse, .minimalBottomSheet:
             return .classic
         case .emojiReaction, .thumbsQuickSentiment, .swipeableTinderCard:
@@ -54,6 +74,15 @@ public enum RatingPopupStyle: String, CaseIterable, Identifiable, Sendable {
         case .swipeableTinderCard: return "hand.draw.fill"
         case .milestoneCelebration: return "trophy.fill"
         case .bentoGridFeedback: return "square.grid.2x2.fill"
+
+        // 5-Star Booster Icons
+        case .indieDeveloperStory: return "person.crop.circle.badge.fill"
+        case .magneticLoveMeter: return "bolt.heart.fill"
+        case .communityGoalMilestone: return "chart.line.uptrend.xyaxis.circle.fill"
+        case .featureComplimentDelight: return "gift.fill"
+        case .perkUnlockReward: return "crown.fill"
+        case .smartNegativeInterceptor: return "shield.checkered"
+        case .superfanVIPInvite: return "medal.fill"
         }
     }
 
@@ -90,11 +119,28 @@ public enum RatingPopupStyle: String, CaseIterable, Identifiable, Sendable {
             return "Celebratory popup highlighting user milestone with reward badge and review prompt."
         case .bentoGridFeedback:
             return "Modern iOS Bento box layout combining stars, tags, and review options."
+
+        // 5-Star Boosters
+        case .indieDeveloperStory:
+            return "Emotional reciprocity: Solo developer / small team note that dramatically boosts 5-star ratings."
+        case .magneticLoveMeter:
+            return "Physics-based slider that snaps magnetically to 5 stars with haptic feedback & confetti."
+        case .communityGoalMilestone:
+            return "Goal gradient effect: Shows a live community goal (e.g. 4,890 / 5,000 reviews) to motivate 5-star taps."
+        case .featureComplimentDelight:
+            return "Cognitive priming: Asks which feature the user loved first, then converts into a 5-star App Store review."
+        case .perkUnlockReward:
+            return "Gamified incentive: Unlocks a celebratory VIP app icon/theme badge upon leaving feedback."
+        case .smartNegativeInterceptor:
+            return "Rating shield: Directly redirects dissatisfied users to a 1-tap Founder Live Chat instead of the App Store."
+        case .superfanVIPInvite:
+            return "Exclusivity trigger: Recognizes user as a top 5% active power-user and asks for an VIP review."
         }
     }
 
     public enum Category: String, CaseIterable, Sendable {
-        case all = "All Styles"
+        case all = "All Popups"
+        case fiveStarBoosters = "🔥 5-Star Boosters"
         case classic = "Classic & Stars"
         case sentiment = "Sentiment & Emoji"
         case reviewAndFeedback = "Reviews & Forms"
@@ -104,6 +150,7 @@ public enum RatingPopupStyle: String, CaseIterable, Identifiable, Sendable {
         public var icon: String {
             switch self {
             case .all: return "square.grid.2x2"
+            case .fiveStarBoosters: return "flame.fill"
             case .classic: return "star"
             case .sentiment: return "face.smiling"
             case .reviewAndFeedback: return "square.and.pencil"
