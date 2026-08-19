@@ -1,4 +1,4 @@
-# ⭐️ SwiftUIRatingPopups
+# ⭐️ SwiftUIRatingPopups: 30+ SwiftUI Rating & Review Popups for iOS & macOS
 
 <p align="center">
   <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-5.9%20%7C%206.0-orange.svg?style=flat" alt="Swift" /></a>
@@ -7,7 +7,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-purple.svg" alt="License" /></a>
 </p>
 
-A modern, plug-and-play SwiftUI rating and review dialog library for iOS and macOS. Includes **30 production-ready popup designs** with **15 high-conversion 5-Star Boosters** engineered with psychological conversion triggers (habit streaks, developer reciprocity, ROI value demonstration, variable mystery rewards, social proof, and negative review shields).
+**SwiftUIRatingPopups** is a comprehensive, production-ready library to present customizable in-app rating dialogs, review prompts, and customer feedback modals in **SwiftUI**. 
+
+Designed for indie developers and iOS teams to increase App Store ratings with **30 distinct popup designs**—including **15 high-converting 5-Star Boosters** engineered with proven psychological triggers (habit streaks, developer reciprocity, ROI value demonstration, variable mystery rewards, and negative review shields).
+
+---
+
+## 🌟 Why Use SwiftUIRatingPopups?
+
+- ⚡️ **Plug & Play**: Show any custom rating popup with just `.ratingPopup(isPresented: $showRating, style: .streakFlameCelebration)`
+- 🔥 **15 5-Star Boosters**: Boost App Store 5-star conversion using psychological triggers (social proof, goal gradient, habit loops).
+- 🛡️ **Rating Shield**: Automatically redirect negative feedback (< 4 stars) to internal support to protect your App Store reputation.
+- 📱 **Zero Dependencies**: Pure SwiftUI & StoreKit built for iOS 16+ and macOS 13+.
+- 🎨 **Deep Customization**: Adjust colors, haptics, thresholds, tags, and animations with `RatingPopupConfiguration`.
 
 ---
 
@@ -204,7 +216,7 @@ A modern, plug-and-play SwiftUI rating and review dialog library for iOS and mac
 
 ---
 
-## 🚀 Quick Start (Plug & Play in 3 Lines)
+## 🚀 Quick Start: How to Show a Rating Popup in SwiftUI
 
 Present any rating or review popup anywhere in your SwiftUI hierarchy using the `.ratingPopup(...)` view modifier:
 
@@ -247,12 +259,12 @@ struct ContentView: View {
 
 ### In Xcode:
 1. Select **File > Add Package Dependencies...**
-2. In the search bar at the top right, paste the repository URL:
+2. Paste the repository URL:
    ```text
    https://github.com/aayush-gandhi-ios/SwiftUIRatingPopups.git
    ```
 3. Select **Exact Version: 1.2.0** (or **Up to Next Major**) and click **Add Package**.
-4. Link `SwiftUIRatingPopups` to your target.
+4. Link `SwiftUIRatingPopups` to your app target.
 
 ### In `Package.swift`:
 ```swift
@@ -260,6 +272,43 @@ dependencies: [
     .package(url: "https://github.com/aayush-gandhi-ios/SwiftUIRatingPopups.git", from: "1.2.0")
 ]
 ```
+
+---
+
+## ⚙️ Customization Options (`RatingPopupConfiguration`)
+
+```swift
+var config = RatingPopupConfiguration()
+config.title = "Enjoying our App?"
+config.accentColor = .indigo
+config.secondaryAccentColor = .purple
+config.appStoreThreshold = 4       // Ratings >= 4 trigger App Store prompt
+config.appStoreId = "YOUR_APP_ID"  // Direct write-review App Store link
+config.developerName = "Aayush"
+config.communityCurrentCount = 4872
+config.communityTargetCount = 5000
+config.rewardBadgeTitle = "VIP Gold Supporter"
+config.enableHaptics = true
+```
+
+---
+
+## ❓ Frequently Asked Questions (FAQ)
+
+<details>
+<summary><b>How does SwiftUIRatingPopups protect my app from negative ratings?</b></summary>
+The library provides smart two-step routing. When a user rates 4 or 5 stars, it prompts them to post their review on the App Store via StoreKit or a direct review deep link. If the user provides a lower rating (1-3 stars), it gracefully directs them to an internal feedback form or 1-tap direct founder support so you can resolve the issue privately without hurting your public App Store score.
+</details>
+
+<details>
+<summary><b>Is StoreKit SKStoreReviewController integrated?</b></summary>
+Yes! High ratings automatically request review via Apple's native <code>SKStoreReviewController</code> or open the direct App Store review URL if <code>appStoreId</code> is configured.
+</details>
+
+<details>
+<summary><b>Which iOS and macOS versions are supported?</b></summary>
+Supports iOS 16.0+ and macOS 13.0+ with modern SwiftUI animations, Layout protocols, and haptic feedback.
+</details>
 
 ---
 
