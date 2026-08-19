@@ -97,7 +97,6 @@ public struct RoadmapVotePopup: View {
                     .padding(.vertical, 14)
                     .background(config.accentColor)
                     .cornerRadius(16)
-                    .shadow(color: config.accentColor.opacity(0.35), radius: 10, y: 5)
                 }
 
                 Button("Skip") {
@@ -126,3 +125,5 @@ public struct RoadmapVotePopup: View {
         #endif
     }
 }
+
+#Preview { RoadmapVotePopup(config: .init()) { _, _ in } onDismiss: { } }

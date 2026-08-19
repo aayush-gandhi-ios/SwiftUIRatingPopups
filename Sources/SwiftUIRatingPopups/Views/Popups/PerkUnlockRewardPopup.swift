@@ -39,7 +39,6 @@ public struct PerkUnlockRewardPopup: View {
                     Image(systemName: "crown.fill")
                         .font(.system(size: 42))
                         .foregroundStyle(LinearGradient(colors: [.yellow, .orange], startPoint: .top, endPoint: .bottom))
-                        .shadow(color: Color.yellow.opacity(0.6), radius: 10)
                         .scaleEffect(crownScale)
                 }
                 .padding(.top, 4)
@@ -107,7 +106,6 @@ public struct PerkUnlockRewardPopup: View {
                             LinearGradient(colors: [.yellow, .orange, .pink], startPoint: .leading, endPoint: .trailing)
                         )
                         .cornerRadius(16)
-                        .shadow(color: Color.orange.opacity(0.4), radius: 10, y: 5)
                     }
 
                     Button("Later") {
@@ -141,3 +139,5 @@ public struct PerkUnlockRewardPopup: View {
         #endif
     }
 }
+
+#Preview { PerkUnlockRewardPopup(config: .init()) { _ in } onDismiss: { } }

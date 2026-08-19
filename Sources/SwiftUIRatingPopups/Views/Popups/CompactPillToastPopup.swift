@@ -89,3 +89,5 @@ public struct CompactPillToastPopup: View {
         )
     }
 }
+
+#Preview { CompactPillToastPopup(config: .init()) { _ in } onDismiss: { } }

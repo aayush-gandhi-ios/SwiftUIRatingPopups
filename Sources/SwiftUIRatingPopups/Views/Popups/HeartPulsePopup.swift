@@ -6,7 +6,7 @@ public struct HeartPulsePopup: View {
     public var onRate: (Double) -> Void
     public var onDismiss: () -> Void
 
-    @State private var selectedHearts: Int = 0
+    @State private var selectedHearts: Int = 5
     @State private var pulseScale: CGFloat = 1.0
 
     public init(
@@ -64,7 +64,6 @@ public struct HeartPulsePopup: View {
                             .font(.system(size: 32))
                             .foregroundColor(index <= selectedHearts ? .pink : Color.popupGray4)
                             .scaleEffect(selectedHearts == index ? 1.3 : 1.0)
-                            .shadow(color: index <= selectedHearts ? Color.pink.opacity(0.4) : .clear, radius: 6)
                     }
                     .buttonStyle(.plain)
                 }
@@ -113,3 +112,5 @@ public struct HeartPulsePopup: View {
         )
     }
 }
+
+#Preview { HeartPulsePopup(config: .init()) { _ in } onDismiss: { } }

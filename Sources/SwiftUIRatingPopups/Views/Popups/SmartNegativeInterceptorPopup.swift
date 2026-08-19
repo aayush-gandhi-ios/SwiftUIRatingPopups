@@ -11,7 +11,7 @@ public struct SmartNegativeInterceptorPopup: View {
     public var onReviewSubmitted: (RatingFeedbackResult) -> Void
     public var onDismiss: () -> Void
 
-    @State private var rating: Int = 0
+    @State private var rating: Int = 5
     @State private var step: Int = 1 // 1: Initial, 2: 5-Star App Store, 3: Negative Interceptor
     @State private var feedbackText: String = ""
 
@@ -224,3 +224,5 @@ public struct SmartNegativeInterceptorPopup: View {
         #endif
     }
 }
+
+#Preview { SmartNegativeInterceptorPopup(config: .init()) { _ in } onReviewSubmitted: { _ in } onDismiss: { } }

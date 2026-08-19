@@ -143,3 +143,5 @@ public struct GlassmorphicPopup: View {
         }
     }
 }
+
+#Preview { GlassmorphicPopup(config: .init()) { _ in } onDismiss: { } }

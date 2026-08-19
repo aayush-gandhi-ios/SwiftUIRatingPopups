@@ -26,49 +26,25 @@ public struct IndieDeveloperStoryPopup: View {
     public var body: some View {
         VStack(spacing: 18) {
             // Founder Memoji Avatar Box
-            ZStack(alignment: .bottomTrailing) {
-                ZStack {
-                    Circle()
-                        .fill(
-                            LinearGradient(
-                                colors: [config.accentColor.opacity(0.25), config.secondaryAccentColor.opacity(0.2)],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
-                        .frame(width: 76, height: 76)
-
-                    Image(systemName: "person.crop.circle.fill")
-                        .font(.system(size: 52))
-                        .foregroundStyle(
-                            LinearGradient(colors: [config.accentColor, config.secondaryAccentColor], startPoint: .topLeading, endPoint: .bottomTrailing)
-                        )
-                }
-
-                // Small waving hand badge
-                Text("👋")
-                    .font(.system(size: 22))
-                    .offset(x: 4, y: 4)
-            }
-            .padding(.top, 4)
+            Image(systemName: "person.crop.circle.fill")
+                .font(.system(size: 52))
+                .foregroundStyle(
+                    LinearGradient(colors: [config.accentColor, config.secondaryAccentColor], startPoint: .topLeading, endPoint: .bottomTrailing)
+                )
+                .padding(.top, 4)
 
             // Dev Title & Role
             VStack(spacing: 4) {
-                HStack(spacing: 6) {
-                    Text(config.developerName)
-                        .font(.system(size: 19, weight: .bold, design: .rounded))
-
-                    Text("•")
-                        .foregroundColor(.secondary)
-
-                    Text(config.developerRole)
-                        .font(.system(size: 12, weight: .semibold))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(config.accentColor.opacity(0.12))
-                        .foregroundColor(config.accentColor)
-                        .cornerRadius(8)
-                }
+                Text(config.developerName)
+                    .font(.system(size: 19, weight: .bold, design: .rounded))
+                
+                Text(config.developerRole)
+                    .font(.system(size: 12, weight: .semibold))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(config.accentColor.opacity(0.12))
+                    .foregroundColor(config.accentColor)
+                    .cornerRadius(8)
 
                 Text(config.developerMessage)
                     .font(.system(size: 13, weight: .regular))
@@ -124,7 +100,6 @@ public struct IndieDeveloperStoryPopup: View {
                         )
                     )
                     .cornerRadius(16)
-                    .shadow(color: config.accentColor.opacity(0.4), radius: 10, y: 5)
                 }
 
                 Button(action: onDismiss) {
@@ -153,3 +128,5 @@ public struct IndieDeveloperStoryPopup: View {
         #endif
     }
 }
+
+#Preview { IndieDeveloperStoryPopup(config: .init()) { _ in } onDismiss: { } }

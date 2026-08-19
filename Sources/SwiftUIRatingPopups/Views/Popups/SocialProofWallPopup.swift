@@ -99,7 +99,6 @@ public struct SocialProofWallPopup: View {
                         LinearGradient(colors: [config.accentColor, config.secondaryAccentColor], startPoint: .leading, endPoint: .trailing)
                     )
                     .cornerRadius(16)
-                    .shadow(color: config.accentColor.opacity(0.35), radius: 10, y: 5)
                 }
 
                 Button("Dismiss") {
@@ -128,3 +127,5 @@ public struct SocialProofWallPopup: View {
         #endif
     }
 }
+
+#Preview { SocialProofWallPopup(config: .init()) { _ in } onDismiss: { } }

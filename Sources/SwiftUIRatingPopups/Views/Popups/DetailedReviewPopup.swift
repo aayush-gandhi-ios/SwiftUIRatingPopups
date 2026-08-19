@@ -153,3 +153,5 @@ public struct DetailedReviewPopup: View {
         )
     }
 }
+
+#Preview { DetailedReviewPopup(config: .init()) { _ in } onDismiss: { } }

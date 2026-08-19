@@ -79,7 +79,6 @@ public struct DavidVsGoliathPopup: View {
                         LinearGradient(colors: [.blue, .cyan], startPoint: .leading, endPoint: .trailing)
                     )
                     .cornerRadius(16)
-                    .shadow(color: Color.blue.opacity(0.35), radius: 10, y: 5)
                 }
 
                 Button("Maybe Later") {
@@ -108,3 +107,5 @@ public struct DavidVsGoliathPopup: View {
         #endif
     }
 }
+
+#Preview { DavidVsGoliathPopup(config: .init()) { _ in } onDismiss: { } }

@@ -139,3 +139,5 @@ public struct EmojiReactionPopup: View {
         )
     }
 }
+
+#Preview { EmojiReactionPopup(config: .init()) { _, _ in } onDismiss: { } }

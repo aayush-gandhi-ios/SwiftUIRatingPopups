@@ -138,3 +138,5 @@ public struct ConfettiDelightPopup: View {
         }
     }
 }
+
+#Preview { ConfettiDelightPopup(config: .init()) { _ in } onDismiss: { } }

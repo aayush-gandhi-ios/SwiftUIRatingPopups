@@ -6,7 +6,7 @@ public struct MinimalBottomSheetPopup: View {
     public var onRate: (Double) -> Void
     public var onDismiss: () -> Void
 
-    @State private var rating: Double = 4.0
+    @State private var rating: Double = 5.0
     @State private var isDragging: Bool = false
 
     public init(
@@ -123,5 +123,10 @@ public struct MinimalBottomSheetPopup: View {
                 .fill(config.cardBackgroundColor ?? Color.popupCardBackground)
                 .shadow(color: Color.black.opacity(0.12), radius: 30, y: -5)
         )
+        .padding(24)
     }
+}
+
+#Preview {
+    MinimalBottomSheetPopup(config: .init()) { _ in } onDismiss: { }
 }

@@ -152,3 +152,5 @@ private struct AspectRatingRow: View {
         }
     }
 }
+
+#Preview { AspectBreakdownPopup { _ in } onDismiss: { } }

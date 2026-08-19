@@ -171,7 +171,6 @@ public struct MagneticLoveMeterPopup: View {
                             )
                         )
                         .cornerRadius(16)
-                        .shadow(color: moodHeadline.color.opacity(0.35), radius: 10, y: 5)
                     }
 
                     Button("Close") {
@@ -205,3 +204,5 @@ public struct MagneticLoveMeterPopup: View {
         #endif
     }
 }
+
+#Preview { MagneticLoveMeterPopup(config: .init()) { _ in } onDismiss: { } }

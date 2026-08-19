@@ -94,7 +94,6 @@ public struct StreakFlamePopup: View {
                             LinearGradient(colors: [Color.orange, Color.red, Color.pink], startPoint: .leading, endPoint: .trailing)
                         )
                         .cornerRadius(16)
-                        .shadow(color: Color.orange.opacity(0.4), radius: 10, y: 5)
                     }
 
                     Button("Keep Going") {
@@ -133,3 +132,5 @@ public struct StreakFlamePopup: View {
         #endif
     }
 }
+
+#Preview { StreakFlamePopup(config: .init()) { _ in } onDismiss: { } }

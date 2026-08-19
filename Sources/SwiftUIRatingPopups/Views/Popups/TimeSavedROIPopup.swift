@@ -101,7 +101,6 @@ public struct TimeSavedROIPopup: View {
                         LinearGradient(colors: [config.accentColor, config.secondaryAccentColor], startPoint: .leading, endPoint: .trailing)
                     )
                     .cornerRadius(16)
-                    .shadow(color: config.accentColor.opacity(0.35), radius: 10, y: 5)
                 }
 
                 Button("Not Now") {
@@ -130,3 +129,5 @@ public struct TimeSavedROIPopup: View {
         #endif
     }
 }
+
+#Preview { TimeSavedROIPopup(config: .init()) { _ in } onDismiss: { } }

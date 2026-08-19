@@ -114,7 +114,6 @@ public struct MysteryChestPopup: View {
                                 LinearGradient(colors: [.yellow, .orange, .pink], startPoint: .leading, endPoint: .trailing)
                             )
                             .cornerRadius(16)
-                            .shadow(color: Color.orange.opacity(0.4), radius: 10, y: 5)
                         }
 
                         Button("Later") {
@@ -160,3 +159,5 @@ public struct MysteryChestPopup: View {
         #endif
     }
 }
+
+#Preview { MysteryChestPopup(config: .init()) { _ in } onDismiss: { } }

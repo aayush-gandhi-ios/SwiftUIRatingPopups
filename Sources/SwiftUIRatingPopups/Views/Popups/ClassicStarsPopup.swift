@@ -6,7 +6,7 @@ public struct ClassicStarsPopup: View {
     public var onRate: (Double) -> Void
     public var onDismiss: () -> Void
 
-    @State private var selectedRating: Int = 0
+    @State private var selectedRating: Int = 5
     @State private var hoverRating: Int = 0
     @State private var isSubmitting: Bool = false
 
@@ -123,3 +123,5 @@ public struct ClassicStarsPopup: View {
         )
     }
 }
+
+#Preview { ClassicStarsPopup(config: .init()) { _ in } onDismiss: { } }

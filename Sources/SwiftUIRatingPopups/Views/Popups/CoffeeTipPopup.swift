@@ -82,7 +82,6 @@ public struct CoffeeTipPopup: View {
                         LinearGradient(colors: [.brown, .orange], startPoint: .leading, endPoint: .trailing)
                     )
                     .cornerRadius(16)
-                    .shadow(color: Color.orange.opacity(0.35), radius: 10, y: 5)
                 }
 
                 Button("Maybe Later") {
@@ -111,3 +110,5 @@ public struct CoffeeTipPopup: View {
         #endif
     }
 }
+
+#Preview { CoffeeTipPopup(config: .init()) { _ in } onDismiss: { } }

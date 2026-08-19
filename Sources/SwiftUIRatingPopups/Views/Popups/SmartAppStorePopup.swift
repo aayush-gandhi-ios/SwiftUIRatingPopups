@@ -13,7 +13,7 @@ public struct SmartAppStorePopup: View {
     public var onDismiss: () -> Void
 
     @State private var step: Int = 1 // 1: Initial Rating, 2: Positive App Store Prompt, 3: Internal Feedback Form
-    @State private var selectedRating: Int = 0
+    @State private var selectedRating: Int = 5
     @State private var selectedTags: Set<String> = []
     @State private var feedbackText: String = ""
 
@@ -243,3 +243,5 @@ public struct SmartAppStorePopup: View {
         #endif
     }
 }
+
+#Preview { SmartAppStorePopup(config: .init()) { _ in } onReviewSubmitted: { _ in } onDismiss: { } }

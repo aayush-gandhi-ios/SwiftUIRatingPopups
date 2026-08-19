@@ -187,3 +187,5 @@ public struct SwipeableCardPopup: View {
         )
     }
 }
+
+#Preview { SwipeableCardPopup(config: .init()) { _ in } onDismiss: { } }

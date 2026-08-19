@@ -101,7 +101,6 @@ public struct SuperfanVIPPopup: View {
                             LinearGradient(colors: [Color.purple, Color.indigo, Color.pink], startPoint: .leading, endPoint: .trailing)
                         )
                         .cornerRadius(16)
-                        .shadow(color: Color.purple.opacity(0.4), radius: 10, y: 5)
                     }
 
                     Button("Not Now") {
@@ -140,3 +139,5 @@ public struct SuperfanVIPPopup: View {
         #endif
     }
 }
+
+#Preview { SuperfanVIPPopup(config: .init()) { _ in } onDismiss: { } }

@@ -128,3 +128,5 @@ public struct MilestoneCelebrationPopup: View {
         }
     }
 }
+
+#Preview { MilestoneCelebrationPopup(config: .init()) { _ in } onDismiss: { } }

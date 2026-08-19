@@ -158,7 +158,6 @@ public struct FeatureComplimentPopup: View {
                     .padding(.vertical, 14)
                     .background(config.accentColor)
                     .cornerRadius(16)
-                    .shadow(color: config.accentColor.opacity(0.35), radius: 10, y: 5)
                 }
 
                 Button("Later") {
@@ -180,3 +179,5 @@ public struct FeatureComplimentPopup: View {
         #endif
     }
 }
+
+#Preview { FeatureComplimentPopup(config: .init()) { _, _ in } onDismiss: { } }

@@ -138,3 +138,5 @@ public struct HallOfFamePopup: View {
         #endif
     }
 }
+
+#Preview { HallOfFamePopup(config: .init()) { _ in } onDismiss: { } }

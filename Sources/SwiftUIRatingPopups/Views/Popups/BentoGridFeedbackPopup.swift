@@ -187,3 +187,5 @@ public struct BentoGridFeedbackPopup: View {
         )
     }
 }
+
+#Preview { BentoGridFeedbackPopup(config: .init()) { _ in } onDismiss: { } }

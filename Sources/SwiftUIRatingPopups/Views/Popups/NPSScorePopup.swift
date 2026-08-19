@@ -104,8 +104,6 @@ public struct NPSScorePopup: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .background(sentimentType.color.opacity(0.12))
-            .cornerRadius(20)
 
             // Actions
             VStack(spacing: 8) {
@@ -137,12 +135,15 @@ public struct NPSScorePopup: View {
                 .foregroundColor(.secondary)
             }
         }
-        .padding(22)
+        .padding(24)
         .frame(maxWidth: 380)
         .background(
             RoundedRectangle(cornerRadius: config.cornerRadius, style: .continuous)
                 .fill(config.cardBackgroundColor ?? Color.popupCardBackground)
                 .shadow(color: Color.black.opacity(0.14), radius: 24, x: 0, y: 10)
         )
+        .padding(16)
     }
 }
+
+#Preview { NPSScorePopup(config: .init()) { _, _ in } onDismiss: { } }

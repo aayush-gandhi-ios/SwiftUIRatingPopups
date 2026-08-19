@@ -131,7 +131,6 @@ public struct CommunityGoalPopup: View {
                             LinearGradient(colors: [.orange, .pink], startPoint: .leading, endPoint: .trailing)
                         )
                         .cornerRadius(16)
-                        .shadow(color: Color.orange.opacity(0.4), radius: 10, y: 5)
                     }
 
                     Button("Later") {
@@ -170,3 +169,5 @@ public struct CommunityGoalPopup: View {
         #endif
     }
 }
+
+#Preview { CommunityGoalPopup(config: .init()) { _ in } onDismiss: { } }

@@ -6,7 +6,7 @@ public struct ThumbsQuickPopup: View {
     public var onRate: (Double, [String]) -> Void
     public var onDismiss: () -> Void
 
-    @State private var sentiment: Int? = nil // 1: Thumbs Up, 0: Thumbs Down
+    @State private var sentiment: Int? = 1 // 1: Thumbs Up, 0: Thumbs Down
     @State private var selectedTags: Set<String> = []
 
     private let negativeTags = [
@@ -170,3 +170,5 @@ public struct ThumbsQuickPopup: View {
         )
     }
 }
+
+#Preview { ThumbsQuickPopup(config: .init()) { _, _ in } onDismiss: { } }
